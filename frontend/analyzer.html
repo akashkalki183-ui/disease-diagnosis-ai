@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Symptom Checker | DiagnoseAI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="brand">
+                Diagnose<span>AI</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="analyzer.html" class="active">
+                    Symptom Checker
+                </a>
+                <a href="index.html">
+                    Dashboard
+                </a>
+            </nav>
+
+            <a href="analyzer.html" class="nav-cta">
+                Check Symptoms
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- SYMPTOM CHECKER -->
+    <main class="analyzer-page">
+
+        <section class="analyzer-header">
+
+            <span class="section-badge">
+                AI-POWERED ANALYSIS
+            </span>
+
+            <h1>
+                Symptom <span>Checker</span>
+            </h1>
+
+            <p>
+                Select the symptoms you're experiencing
+                and get an AI-powered health insight.
+            </p>
+
+        </section>
+
+
+        <section class="checker-container">
+
+            <!-- LEFT: SYMPTOMS -->
+            <div class="checker-card">
+
+                <div class="checker-top">
+
+                    <div>
+                        <h2>Select Your Symptoms</h2>
+                        <p>
+                            Choose all symptoms that apply to you.
+                        </p>
+                    </div>
+
+                    <span id="selectedCount">
+                        0 selected
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH -->
+                <div class="search-container">
+
+                    <input
+                        type="text"
+                        id="symptomSearch"
+                        placeholder="Search symptoms..."
+                    >
+
+                </div>
+
+
+                <!-- SELECTED SYMPTOMS -->
+                <div class="selected-section">
+
+                    <h3>Selected Symptoms</h3>
+
+                    <div
+                        id="selectedSymptoms"
+                        class="selected-symptoms"
+                    >
+                        <span class="empty-selection">
+                            Your selected symptoms will appear here
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- SYMPTOM GRID -->
+                <div
+                    id="symptomsGrid"
+                    class="symptoms-grid"
+                ></div>
+
+
+                <!-- ACTION BUTTONS -->
+                <div class="checker-actions">
+
+                    <button
+                        type="button"
+                        id="clearButton"
+                        class="btn-secondary"
+                        onclick="clearSymptoms()"
+                    >
+                        Clear
+                    </button>
+
+                    <button
+                        type="button"
+                        id="analyzeButton"
+                        class="btn-primary"
+                        onclick="analyzeSymptoms()"
+                    >
+                        Analyze Symptoms →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT: RESULT -->
+            <div class="result-panel">
+
+                <div
+                    id="emptyResult"
+                    class="result-empty"
+                >
+
+                    <div class="result-icon">
+                        ✦
+                    </div>
+
+                    <h2>
+                        AI Health Insight
+                    </h2>
+
+                    <p>
+                        Select your symptoms and click
+                        <strong>Analyze Symptoms</strong>
+                        to receive your result.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="resultCard"
+                    class="result-card hidden"
+                >
+
+                    <span class="result-label">
+                        AI HEALTH INSIGHT
+                    </span>
+
+                    <h2 id="predictionResult">
+                        --
+                    </h2>
+
+                    <p>
+                        Based on the symptoms you selected,
+                        our machine-learning model generated
+                        this health insight.
+                    </p>
+
+                    <div class="result-disclaimer">
+                        ⚠️ This is an AI-generated health insight
+                        and should not be considered a medical
+                        diagnosis.
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        onclick="startNewAnalysis()"
+                    >
+                        Start New Analysis
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
