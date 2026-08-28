@@ -31,7 +31,7 @@ async function loadSymptoms() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/symptoms"
+           "https://disease-diagnosis-ai-23se.onrender.com/symptoms"
         );
 
         const data = await response.json();
